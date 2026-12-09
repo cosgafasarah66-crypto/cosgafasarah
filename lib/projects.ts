@@ -1,4 +1,10 @@
-export const projects = [
+export type Project = {
+  slug: string;
+  name: string;
+  description: string;
+};
+
+export const projects: Project[] = [
   {
     slug: "todo-app",
     name: "To-Do App",

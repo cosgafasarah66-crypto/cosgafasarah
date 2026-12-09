@@ -42,6 +42,17 @@ GitHub link: [Sarah's finished app](https://github.com/cosgafasarah66-crypto/cos
 4. **If you refresh the page, does the button go back to "Add to favorites"? Why?**
    Yes. The favorite is only kept in component state, so reloading recreates it with the initial value `false`.
 
+## Server and Client Components
+
+1. **Which of your files are Client Components, and why?**
+   `app/projects/project-search.tsx` and `app/projects/[slug]/favorite-button.tsx` are Client Components because they use state and respond to user input. `app/projects/error.tsx` is also a Client Component so it can handle the interactive retry action.
+
+2. **Why is your `/projects` page not a Client Component?**
+   It only renders project data and the search component, so it does not need browser-side state or event handlers. Keeping it on the server avoids sending unnecessary page code to the browser.
+
+3. **How does the list get from the server page to the search box?**
+   The `/projects` server page imports the project data and passes it to `ProjectSearch` as its `projects` prop. The search component uses that prop to filter and render the links.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
