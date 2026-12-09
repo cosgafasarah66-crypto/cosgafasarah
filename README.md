@@ -26,6 +26,22 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 - `loading.tsx` appears while a route is loading; `error.tsx` appears when rendering that route throws an error.
 - `error.tsx` starts with `"use client"` because error boundaries need client-side behavior, such as handling the retry button.
 
+## Favorite button exercise
+
+GitHub link: [Sarah's finished app](https://github.com/cosgafasarah66-crypto/cosgafasarah)
+
+1. **Which file has `"use client"`, and why does it need it?**
+   `app/projects/[slug]/favorite-button.tsx` has the directive because it uses React state and responds to button clicks in the browser.
+
+2. **Why does your project page not have `"use client"`?**
+   The project page can run as a Server Component: it awaits route params and renders project data, but has no browser-only state or event handlers.
+
+3. **What did the error say when you removed `"use client"`?**
+   Next.js said `useState` was imported into a Server Component, where it is unavailable, and instructed me to mark the file (or its parent) with `"use client"`.
+
+4. **If you refresh the page, does the button go back to "Add to favorites"? Why?**
+   Yes. The favorite is only kept in component state, so reloading recreates it with the initial value `false`.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
